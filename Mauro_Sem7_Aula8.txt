@@ -1,0 +1,172 @@
+//1
+void main() {
+try {
+ divide(x, y)
+ { if (y == 0){
+   print('Não executa');
+   throw Exception('Houve um problema...');}
+  else{ 
+    print('Executa');
+    return x/y ;}}
+  double valor = divide(2, 0);
+  print(valor);
+ 
+} catch (e) {
+print(e);
+}
+}
+
+//2
+void main() {
+try {
+ divide(x, y)
+ { print('Executa');
+    return "$x/$y" ;}
+  String valor = divide(2, 0);
+  print(valor);
+ 
+} catch (e) {
+print(e);
+}
+}
+
+//3
+//bin->
+import 'dart:io';
+import 'package:dart_application_1/dart_application_1.dart';
+
+void main(List<String> arguments) {
+  escreve('Hello');
+  imprimeDemorado('World');
+}
+
+Future<void> escreve(String texto) async {
+  try {
+    var file = File('arquivo.txt');
+    if (await file.exists()) {
+      var modificado = await file.lastModified();
+      print(
+        'última modificação: $modificado.',
+      );
+    } else {
+      await file.create();
+    }
+    await file.writeAsString(texto);
+  } on IOException catch (e) {
+    print('Ocorreu um erro: $e');
+  }
+}
+//lib->
+const doisSegundos = Duration(seconds: 2);
+Future<void> imprimeDemorado(String mensagem) async {
+  await Future.delayed(doisSegundos);
+  print(mensagem);
+}
+
+//4
+import 'dart:io';
+
+void main() async {
+  await salvarHora();
+}
+
+Future<void> salvarHora() async {
+  try {
+    var file = File('horas.txt');
+    var agora = DateTime.now();
+
+    await file.writeAsString('$agora\n', mode: FileMode.append);
+    print('Hora salva: $agora');
+  } catch (e) {
+    print('Erro: $e');
+  }
+}
+
+//5
+import 'dart:io';
+
+void main() async {
+  await lerHoras();
+}
+
+Future<void> lerHoras() async {
+  try {
+    var file = File('horas.txt');
+
+    if (await file.exists()) {
+      String conteudo = await file.readAsString();
+      print('Horas salvas:\n$conteudo');
+    } else {
+      print('Arquivo não existe');
+    }
+  } catch (e) {
+    print('Erro: $e');
+  }
+}
+
+//6
+void main(List<String> arguments) {
+  print('Content-type: text/html; charset=iso-8859-1\n\n');
+  print('''
+  <html>
+    <body>
+      <h1>hello</h1>
+    </body>
+  </html>
+  ''');
+}
+
+//7
+import 'dart:io';
+import 'package:env_variables/env_variables.dart';
+
+void main(List<String> arguments) async {
+  print('Content-Type:text/html;charset=iso-8859-1;\n\n');
+
+  String dados = EnvVariables.fromEnvironment('QUERY_STRING');
+  Uri uri = Uri(query: dados);
+  var parametros = uri.queryParameters;
+  var nome = parametros["nome"];
+
+  if (nome != null && nome.isNotEmpty) {
+    await salvarNome(nome);
+    print('<h1>$nome salvo com sucesso!</h1>');
+  } else {
+    print('<h1>Nome inválido</h1>');
+  }
+}
+
+Future<void> salvarNome(String nome) async {
+  var file = File('churrasco.txt');
+  await file.writeAsString('$nome\n', mode: FileMode.append);
+}
+
+
+//8
+import 'dart:io';
+
+void main(List<String> arguments) async {
+  print('Content-Type:text/html;charset=iso-8859-1;\n\n');
+
+  var file = File('churrasco.txt');
+
+  if (await file.exists()) {
+    String conteudo = await file.readAsString();
+    List<String> nomes = conteudo.split('\n');
+
+    print('<html><body>');
+    print('<h1>Lista de Nomes</h1>');
+    print('<ul>');
+
+    for (var nome in nomes) {
+      if (nome.trim().isNotEmpty) {
+        print('<li>$nome</li>');
+      }
+    }
+
+    print('</ul>');
+    print('</body></html>');
+  } else {
+    print('<h1>Arquivo não encontrado</h1>');
+  }
+}
